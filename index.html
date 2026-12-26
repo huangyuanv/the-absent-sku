@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The absent SKU · Catalog review</title>
+<style>
+:root {
+  --paper:#f6f5ef; --ink:#192622; --sub:#586760; --stroke:#d8dcd4;
+  --green:#17493c; --mint:#d5f4c3; --red:#a73e2c; --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--paper); color:var(--ink); font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-variant-numeric:tabular-nums}
+main, footer, .top {max-width:1170px; margin:0 auto; padding-inline:36px}
+.top {height:70px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--stroke)}
+.brand, .live, .mini, th, .eyebrow, .ref, summary, .tag {font:600 11px/1.4 var(--mono); letter-spacing:.1em; text-transform:uppercase}
+.brand, .live {display:flex; align-items:center; gap:10px}
+.brand {font-size:12px; color:var(--green)}
+.live {font-weight:500; letter-spacing:.055em; color:var(--sub)}
+.dot {height:8px; width:8px; border-radius:50%; background:var(--green)}
+.intro {display:flex; gap:48px; justify-content:space-between; align-items:end; padding:38px 0 30px}
+h1,h2,p {margin:0}
+h1 {font:normal clamp(49px,6.2vw,84px)/1 Georgia, "Times New Roman",serif; letter-spacing:-.045em}
+h1 em {font-weight:400; color:var(--green)}
+.intro p {font-size:17px; max-width:420px; padding-bottom:4px; color:#40514a; line-height:1.48}
+.toolbar {display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:17px}
+button,select {font-family:inherit; font-weight:600; font-size:14px; background:#fff; color:var(--ink); padding:11px 15px; border:1px solid #cdd2ca; border-radius:8px; cursor:pointer; min-height:43px}
+button[aria-pressed=true],select.chosen {background:var(--green); color:#fff; border-color:var(--green)}
+button:hover,select:hover {border-color:var(--green)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible {outline:3px solid #d18d0b; outline-offset:3px}
+select {margin-left:auto; padding-right:10px; max-width:100%; min-width:182px; color:var(--green); background:transparent}
+select option {background:#fff;color:var(--ink)}
+.layout {display:grid; grid-template-columns:minmax(0,1.48fr) minmax(346px,1fr); gap:18px; align-items:stretch}
+.sheet, .verdict {border-radius:16px; overflow:hidden}
+.sheet {border:1px solid var(--stroke); background:#fff; display:flex; flex-direction:column}
+.block {padding:22px 24px 18px; display:flex; justify-content:space-between; align-items:center; gap:8px}
+.block h2, .record h2 {font-size:18px; font-weight:600; letter-spacing:-.03em}
+.mini {color:var(--sub); font-size:10.5px}
+table {width:100%; border-collapse:collapse}
+th,td {text-align:left; border-top:1px solid #e8eae4}
+th {color:var(--sub); background:#fafbf8; font-size:10px; padding:10px 12px}
+td {padding:9px 12px; height:61px; font-size:15px}
+th:first-child,td:first-child {padding-left:24px}
+th:last-child,td:last-child {padding-right:24px}
+td:first-child {font:600 14px var(--mono)}
+td:nth-child(n+3),th:nth-child(n+3) {text-align:right}
+td:nth-child(n+3) {font-family:var(--mono); font-size:14px}
+tbody tr.target {background:#fdf1e6; box-shadow:inset 4px 0 0 #bb5234}
+tbody tr.target.hit {background:#eff8e8; box-shadow:inset 4px 0 0 var(--green)}
+.product {display:flex; align-items:center; font-weight:500; gap:11px}
+.product svg {width:36px; height:36px; flex-shrink:0}
+.absent {color:var(--red); font-size:12px; display:inline-block; padding:4px 8px; border:1px dashed #c37861; border-radius:4px}
+.faint {color:var(--sub)}
+tfoot td {background:#f3f6f0; font-weight:600; height:55px}
+tfoot td:nth-child(n+2) {text-align:right; font:600 14px var(--mono)}
+tfoot td:first-child {font-family:inherit}
+.hint {padding:18px 24px; font-size:13.5px; line-height:1.6; color:var(--sub); border-top:1px solid #e8eae4}
+.hint b {color:var(--ink)}
+.verdict {display:flex; flex-direction:column; padding:25px 26px 24px; background:#153f35; color:#fff}
+.eyebrow {color:#b7cebf; display:flex; align-items:center; justify-content:space-between; gap:10px}
+.tag {padding:5px 9px; border:1px solid #709385; color:white; border-radius:4px; font-size:11px}
+.verdict h2 {color:var(--mint); font:normal clamp(29px,3vw,39px)/1.06 Georgia,serif; letter-spacing:-.045em; margin:19px 0 12px}
+.verdict[data-action="HOLD"] h2 {color:#ffdb99}
+.note {font-size:15px; color:#f7faf6; line-height:1.5}
+dl {margin:19px 0 16px}
+dl div {display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid #426259; gap:12px}
+dt {color:#c1d4ca; font-size:13px}
+dd {margin:0; text-align:right; font:13px/1.5 var(--mono)}
+.evidence {margin-top:auto; background:#204d41; padding:14px 16px; border-radius:9px; font-size:13px}
+.evidence .mini {color:#bcd1c8; font-size:10px}
+.evidence a {color:#e4f5e4; text-underline-offset:4px; overflow-wrap:anywhere; font:12px/1.7 var(--mono)}
+.evidence strong {display:block; font-weight:600; font-size:16px; margin:5px 0 7px}
+.record {margin-top:19px; padding:18px 22px; border-radius:11px; border:1px solid #d8dcd4; background:#fbfbf7}
+summary {cursor:pointer; font-size:12px; color:var(--green)}
+.expand {display:grid; grid-template-columns:1fr 1fr; gap:30px; padding-top:18px}
+.expand>div {min-width:0}
+.ref {margin:8px 0; display:block; color:var(--sub)}
+code,pre {font:13px/1.6 var(--mono); overflow-wrap:anywhere}
+pre {padding:16px; overflow:auto; max-height:310px; background:#eef0eb; border-radius:7px; white-space:pre-wrap}
+.expand p {margin-bottom:16px; max-width:44em}
+.expand a {color:var(--green)}
+footer {display:flex; justify-content:space-between; gap:20px; padding-top:18px; padding-bottom:25px; color:var(--sub); font-size:12.5px}
+@media(max-width:950px) {
+ main,footer,.top {padding-inline:24px}
+ .intro {gap:20px}
+ .intro p {max-width:340px; font-size:15px}
+ .layout {grid-template-columns:minmax(0,1.37fr) minmax(310px,1fr)}
+ .verdict {padding:20px}
+ .block {padding:16px}
+ td,th {padding-inline:7px}
+ td:first-child,th:first-child {padding-left:15px}
+ td:last-child,th:last-child {padding-right:15px}
+ button,select {font-size:13px; padding:10px}
+ .product {gap:6px}
+ .product svg {width:29px; height:29px}
+ .hint {padding:13px 16px}
+}
+@media(max-width:800px) {
+ main,footer,.top {max-width:670px; padding-inline:16px}
+ .top {height:55px}
+ .intro {display:block; padding:25px 0 20px}
+ .intro p {margin-top:15px; max-width:520px}
+ .layout,.expand {display:flex; flex-direction:column; gap:14px}
+ .toolbar {display:grid; grid-template-columns:1fr 1fr}
+ select {width:100%; grid-column:span 2; min-width:0}
+ .verdict {order:-1}
+ .verdict h2 {margin:10px 0}
+ dl {margin:10px 0}
+ dl div {padding:5px 0}
+ .evidence {padding:10px 12px}
+ .evidence strong {font-size:14px; margin:3px 0}
+ .block {padding:14px}
+ .block h2 {font-size:16px}
+ .mini,.brand,.live {font-size:10px; letter-spacing:.04em}
+ td,th {padding:6px 4px}
+ td {font-size:14px; height:52px}
+ td:nth-child(n+3),td:first-child {font-size:13px}
+ td:first-child,th:first-child {padding-left:12px}
+ td:last-child,th:last-child {padding-right:12px}
+ .absent {font-size:11px; padding:3px}
+ .record {padding:14px}
+ footer {flex-direction:column; gap:5px}
+}
+@media(max-width:445px){
+ .product svg {display:none}
+ .brand,.live {font-size:9px}
+ .brand svg {width:22px}
+ .product {font-size:13px}
+ th {font-size:9px}
+ .block .mini {font-size:9px}
+ .verdict {padding:16px}
+ button {font-size:12px; padding-inline:5px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="29" height="28" viewBox="0 0 29 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+      <path d="M2 4h16v18H2z" fill="#d3e8cd"/><path d="M9 8h17v17H9z" fill="#f6f5ef"/>
+      <path d="M13 13h9M13 17h6M13 21h9"/>
+    </svg>
+    Catalog review
+  </div>
+  <div class="live"><span class="dot"></span> Offline · Synthetic data</div>
+</header>
+<main>
+  <section class="intro">
+    <h1>The <em>absent</em> SKU</h1>
+    <p>SKU 007 has disappeared. Should it stay in the catalog? Change the export details without editing either CSV.</p>
+  </section>
+  <nav class="toolbar" aria-label="Choose a delivery scenario">
+    <button data-id="full" aria-pressed="true">Full snapshot</button>
+    <button data-id="patch" aria-pressed="false">Changes only</button>
+    <button data-id="removed" aria-pressed="false">Removal marker</button>
+    <button data-id="truncated" aria-pressed="false">Missing page</button>
+    <select id="more" aria-label="Other delivery scenarios"><option value="" disabled selected>12 more cases</option></select>
+  </nav>
+  <div class="layout">
+    <section class="sheet" aria-label="Fixed comparison of synthetic catalogs">
+      <div class="block"><h2>Same two files</h2><span class="mini">Prices in USD</span></div>
+      <table>
+        <thead><tr><th scope="col">SKU</th><th scope="col">Product</th><th scope="col">Prior</th><th scope="col">Incoming</th></tr></thead>
+        <tbody id="lines"></tbody>
+        <tfoot><tr><td colspan="2">Sum of listed prices</td><td id="left"></td><td id="right"></td></tr></tfoot>
+      </table>
+      <p class="hint"><b>Both files contain four rows.</b> Rose ink appears at the same price as the missing indigo ink. Treating <code>007</code> and <code>7</code> as numbers would hide which item disappeared.</p>
+    </section>
+    <section class="verdict" aria-live="polite" aria-atomic="true" id="outcome">
+      <div class="eyebrow"><span id="case"></span><span class="tag" id="sku"></span></div>
+      <h2 id="headline"></h2>
+      <p id="why" class="note"></p>
+      <dl>
+        <div><dt>Feed</dt><dd id="mode"></dd></div>
+        <div><dt>Scope</dt><dd id="scope"></dd></div>
+        <div><dt>Captured</dt><dd id="when"></dd></div>
+        <div><dt>Pages</dt><dd id="pages"></dd></div>
+        <div><dt>Removal marker</dt><dd id="marker"></dd></div>
+      </dl>
+      <div class="evidence">
+        <div class="mini">Recorded rule lookup · Knolo</div>
+        <strong id="lookup"></strong>
+        <a id="pointer" href="proof/receipts/snapshot.json"></a>
+      </div>
+    </section>
+  </div>
+  <details class="record">
+    <summary>Inspect the export record and rule</summary>
+    <div class="expand">
+      <div><span class="ref">Evidence for this decision</span>
+        <p id="card"></p>
+        <span class="ref">Check sequence</span>
+        <p><code id="trace"></code></p>
+        <span class="ref">What the receipt verifies</span>
+        <p>Knolo verifies the rule lookup. The separate catalog checker evaluates the supplied export record. A supplier would still need to confirm what actually happened.</p>
+        <a href="proof/checks.json">All recorded verification and citation results</a>
+      </div>
+      <div><span class="ref">Baseline and delivery manifest</span><pre id="manifest"></pre></div>
+    </div>
+  </details>
+  <noscript>This walkthrough uses local JavaScript. The same cases are available through node demo.mjs.</noscript>
+</main>
+<footer><span>Offline replay of 16 cases. The checker never edits listings.</span><span>Apache-2.0 · Created with OpenAI Codex</span></footer>
+<script id="fixture" type="application/json">{"exports":{"target":"007","prior":{"id":"catalog-41","revision":41,"asOf":"2026-10-06T09:00:00Z","scope":{"store":"river","channel":"web","selection":"all"},"rows":4,"sha256":"e3f5e6e3c8b64e5ce1daf59139cf8ccbbe5cf77858250502c485c1be38ec9c49"},"incoming":{"id":"catalog-42","base":"catalog-41","revision":42,"asOf":"2026-10-07T09:00:00Z","scope":{"store":"river","channel":"web","selection":"all"},"mode":"snapshot","complete":true,"rows":4,"pageCount":2,"pages":[{"page":1,"batch":"catalog-42","start":0,"count":2},{"page":2,"batch":"catalog-42","start":2,"count":2}],"tombstones":[],"sha256":"bdf3dd0eae5fe6d8586544e87b444d9e405b74fffd730714a6aea1aae88aa629"}},"rules":{"binding":{"text":"Check file identity before interpreting a missing product. Match each export to its recorded byte digest, preserve SKU text exactly, and require unique keys. A mismatched file, ambiguous row, or missing baseline item puts this comparison on hold. Ask for the correct originals.","query":"file identity","receipt":"qr_4a7ece90f65346c5a83300bc"},"scope":{"text":"Check the listing scope first. Compare the same store, channel and filter as the baseline. A store-wide list and a category extract describe different sets even when their row counts match. Hold the comparison and request equivalent coverage.","query":"listing scope","receipt":"qr_6a6d7a70183549d79c3b0bf7"},"time":{"text":"Check batch order with the baseline reference, revision and UTC capture time. A replacement must be newer. A patch must also follow directly from the preceding revision. On stale, skipped patch or conflicting evidence, keep the baseline and request a fresh sequence.","query":"batch order","receipt":"qr_49edc35ab20c4333871992f5"},"pages":{"text":"Check page coverage before interpreting missing rows. Require a complete export, the exact row count, and every page once from one batch, with contiguous row spans. Repeated pages can hide gaps even when totals match. Request a fresh export if any check fails.","query":"page coverage","receipt":"qr_ffe18b86f40843ce8954a3de"},"conflict":{"text":"Check for a removal conflict before acting. Each marker must identify an existing SKU, match this batch, appear once and agree with the delivered rows. A missing marker list is unknown. Hold inconsistent batches and ask the exporter to resolve them.","query":"removal conflict","receipt":"qr_7e40b687285447b8b19fc2b9"},"retained":{"text":"A present item has an exact SKU match in the delivered records and no removal marker. Keep its listing in scope. A similar number or name cannot establish that another product is present.","query":"present item","receipt":"qr_ba22ed422ea04aa1b4e595d9"},"explicit":{"text":"An explicit delisting is a current, unambiguous marker for this exact SKU. Once the scope, time and coverage checks pass, send the intended retirement for review even in a patch. Record the source batch and keep the listing untouched.","query":"explicit delisting","receipt":"qr_1f4d1241e2474adc8884348f"},"delta":{"text":"An unchanged patch entry can be omitted. A complete patch lists only changes, so silence about a baseline SKU leaves its previous state in force. Carry the item forward if no explicit removal applies.","query":"unchanged patch","receipt":"qr_0d3be9942c274db3920b6ea6"},"snapshot":{"text":"A snapshot omission is meaningful only in a complete replacement for the same scope at a later time. Flag the missing listing for review with the batch and coverage evidence. Absence alone gives no reason for the change and grants no authority to delete.","query":"snapshot omission","receipt":"qr_414222e463ed44ad83a1827c"}},"rows":[{"sku":"007","title":"Ink, indigo","before":"825","after":null},{"sku":"7","title":"Indigo ribbon","before":"825","after":"825"},{"sku":"KIT-A","title":"Gold tissue","before":"450","after":"450"},{"sku":"M05","title":"Oak stamp","before":"1190","after":"1190"},{"sku":"R32","title":"Rose ink","before":null,"after":"825"}],"cases":[{"id":"full","title":"Complete snapshot","target":"007","rule":"snapshot","action":"REVIEW_ABSENCE","note":"The later full listing omits this SKU. Ask whether it was retired.","trace":["binding","scope","time","pages","conflict","snapshot"],"set":{}},{"id":"patch","title":"Incremental feed","target":"007","rule":"delta","action":"CARRY_FORWARD","note":"The patch has no update for this SKU. Preserve its last state.","trace":["binding","scope","time","pages","conflict","delta"],"set":{"mode":"delta"}},{"id":"removed","title":"Explicit removal","target":"007","rule":"explicit","action":"REVIEW_MARKER","note":"This delivery explicitly names the SKU for removal.","trace":["binding","scope","time","pages","conflict","explicit"],"set":{"mode":"delta","tombstones":[{"sku":"007","batch":"catalog-42"}]}},{"id":"channel","title":"Another channel","target":"007","rule":"scope","action":"HOLD","note":"The store, channel or product selection differs from the baseline.","trace":["binding","scope"],"set":{"scope":{"store":"river","channel":"market","selection":"all"}}},{"id":"filtered","title":"Filtered view","target":"007","rule":"scope","action":"HOLD","note":"The store, channel or product selection differs from the baseline.","trace":["binding","scope"],"set":{"scope":{"store":"river","channel":"web","selection":"ribbon"}}},{"id":"older","title":"Older capture","target":"007","rule":"time","action":"HOLD","note":"The delivery must follow the named baseline in both time and revision.","trace":["binding","scope","time"],"set":{"asOf":"2026-10-05T09:00:00Z"}},{"id":"gap","title":"Skipped revision","target":"007","rule":"time","action":"HOLD","note":"The delivery must follow the named baseline in both time and revision.","trace":["binding","scope","time"],"set":{"mode":"delta","revision":43}},{"id":"unfinished","title":"Unfinished export","target":"007","rule":"pages","action":"HOLD","note":"The exporter did not mark this delivery complete. Wait for a final batch.","trace":["binding","scope","time","pages"],"set":{"complete":false}},{"id":"repeat","title":"Page one twice","target":"007","rule":"pages","action":"HOLD","note":"A page number is repeated or skipped, even though the row count matches.","trace":["binding","scope","time","pages"],"set":{"pages":[{"page":1,"batch":"catalog-42","start":0,"count":2},{"page":1,"batch":"catalog-42","start":2,"count":2}]}},{"id":"mixed","title":"Mixed batches","target":"007","rule":"pages","action":"HOLD","note":"The pages cross batch boundaries. Request a single consistent export.","trace":["binding","scope","time","pages"],"set":{"pages":[{"page":1,"batch":"catalog-42","start":0,"count":2},{"page":2,"batch":"catalog-41","start":2,"count":2}]}},{"id":"overlap","title":"Overlapping pages","target":"007","rule":"pages","action":"HOLD","note":"Page ranges overlap or leave a gap. Check the first row of each page.","trace":["binding","scope","time","pages"],"set":{"pages":[{"page":1,"batch":"catalog-42","start":0,"count":2},{"page":2,"batch":"catalog-42","start":1,"count":2}]}},{"id":"truncated","title":"Missing last page","target":"007","rule":"pages","action":"HOLD","note":"The page list is incomplete. The missing SKU could be on a page that never arrived.","trace":["binding","scope","time","pages"],"set":{"pageCount":3,"rows":6}},{"id":"stale-note","title":"Stale marker","target":"007","rule":"conflict","action":"HOLD","note":"Removal markers are missing, stale, repeated or inconsistent with the rows.","trace":["binding","scope","time","pages","conflict"],"set":{"mode":"delta","tombstones":[{"sku":"007","batch":"catalog-41"}]}},{"id":"clash","title":"Contradictory row","target":"007","rule":"conflict","action":"HOLD","note":"Removal markers are missing, stale, repeated or inconsistent with the rows.","trace":["binding","scope","time","pages","conflict"],"set":{"mode":"delta","tombstones":[{"sku":"7","batch":"catalog-42"}]}},{"id":"swapped","title":"Wrong file pin","target":"007","rule":"binding","action":"HOLD","note":"The recorded digests do not match the two files.","trace":["binding"],"set":{"sha256":"e3f5e6e3c8b64e5ce1daf59139cf8ccbbe5cf77858250502c485c1be38ec9c49"}},{"id":"sibling","title":"Control SKU 7","target":"7","rule":"retained","action":"PRESENT","note":"An exact match survives in the incoming CSV.","trace":["binding","scope","time","pages","conflict","retained"],"set":{}}]}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const state = JSON.parse($('fixture').textContent);
+const buttons = [...document.querySelectorAll('button[data-id]')];
+const statusText = {
+  REVIEW_ABSENCE: 'Review the omission',
+  CARRY_FORWARD: 'Keep the listing',
+  REVIEW_MARKER: 'Review the removal',
+  HOLD: 'Pause the comparison',
+  PRESENT: 'The item is present'
+};
+const symbols = {
+  '007':'<rect x="10" y="10" width="18" height="22" rx="5" fill="#5264b0"/><path d="M14 6h10v6H14z" fill="#374481"/><path d="M13 18h12v8H13z" fill="#e7ebfd"/><path d="M16 22h6" stroke="#374481"/>',
+  '7':'<path d="M11 11v14c0 6 16 6 16 0V11" fill="#868ec3"/><path d="M11 13v12c0 4 6 5 6 5V19" fill="#5e67a1"/><ellipse cx="19" cy="11" rx="8" ry="5" fill="#bfc6f2"/><ellipse cx="19" cy="11" rx="4" ry="2.3" fill="#424b90"/><path d="M27 19l7 9h-8l-5-5" fill="#6368ae"/>',
+  'KIT-A':'<path d="M6 14L21 6l11 12-15 8z" fill="#c39326"/><path d="M6 18l15-8 11 12-15 8z" fill="#efd173"/><path d="M7 21l14-7 10 11-14 7z" fill="#fae69e"/><path d="M13 20l13 6" stroke="#c39326"/>',
+  'M05':'<path d="M7 23h24v7H7z" fill="#763f25"/><path d="M9 19h20l2 6H7z" fill="#ce8b50"/><path d="M16 19c0-4-3-6-3-8a6 6 0 0 1 12 0c0 2-3 4-3 8z" fill="#a96435"/>',
+  'R32':'<rect x="10" y="10" width="18" height="22" rx="5" fill="#c35369"/><path d="M14 6h10v6H14z" fill="#8c3045"/><path d="M13 18h12v8H13z" fill="#ffe6da"/><path d="M16 22h6" stroke="#8c3045"/>'
+};
+function price(cents) {
+  return '$' + (Number(cents) / 100).toFixed(2);
+}
+for (const p of state.rows) {
+  const tr = $('lines').insertRow();
+  tr.dataset.sku = p.sku;
+  tr.insertCell().textContent = p.sku;
+  const product = document.createElement('div');
+  product.className = 'product';
+  product.innerHTML = '<svg viewBox="0 0 38 38" aria-hidden="true">' + symbols[p.sku] + '</svg>';
+  product.append(p.title);
+  tr.insertCell().append(product);
+  for (const side of ['before','after']) {
+    const v = document.createElement('span');
+    v.textContent = p[side] === null ? (side === 'after' ? 'Missing' : '—') : price(p[side]);
+    if (p[side] === null) v.className = side === 'after' ? 'absent' : 'faint';
+    tr.insertCell().append(v);
+  }
+}
+for (const [id,side] of [['left','before'], ['right','after']]) {
+  $(id).textContent = price(state.rows.reduce((a,r) => a + Number(r[side]), 0));
+}
+for (const c of state.cases) {
+  if (!buttons.some(b => b.dataset.id === c.id)) $('more').add(new Option(c.title, c.id));
+}
+function choose(id) {
+  const item = state.cases.find(c => c.id === id) || state.cases[0];
+  const rule = state.rules[item.rule];
+  const feed = {...state.exports.incoming, ...item.set};
+  const {store,channel,selection} = feed.scope;
+  $('outcome').dataset.action = item.action;
+  $('case').textContent = item.title;
+  $('sku').textContent = 'SKU ' + item.target;
+  $('headline').textContent = statusText[item.action];
+  $('why').textContent = item.note;
+  $('mode').textContent = feed.mode === 'delta' ? 'Changes only' : 'Full snapshot';
+  $('scope').textContent = [store, channel, selection].join(' / ');
+  $('when').textContent = feed.asOf.slice(0,10) + ' · rev ' + feed.revision;
+  const gaps = feed.pages.some((p,i) => i > 0 && p.start !== feed.pages[i-1].start + feed.pages[i-1].count);
+  const stateNote = !feed.complete ? 'unfinished' : feed.pages.some(p => p.batch !== feed.id)
+    ? 'mixed batches' : gaps ? 'overlap' : '';
+  $('pages').textContent = feed.pages.map(p => p.page).join(', ') + ' of ' + feed.pageCount +
+    (stateNote ? ' · ' + stateNote : '');
+  $('marker').textContent = feed.tombstones.map(t => t.sku + ' / ' + t.batch).join(', ') || 'None';
+  $('lookup').textContent = rule.query[0].toUpperCase() + rule.query.slice(1);
+  $('pointer').href = 'proof/receipts/' + item.rule + '.json';
+  $('pointer').textContent = rule.receipt + ' ↗';
+  $('trace').textContent = item.trace.join(' → ') + ' → ' + item.action;
+  $('manifest').textContent = JSON.stringify({target:item.target, prior:state.exports.prior, incoming:feed}, null, 2);
+  $('card').textContent = rule.text;
+  for (const row of $('lines').rows) {
+    row.classList.toggle('target', row.dataset.sku === item.target);
+    row.classList.toggle('hit', item.action === 'PRESENT');
+  }
+  for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.id === item.id));
+  const direct = buttons.some(b => b.dataset.id === item.id);
+  $('more').value = direct ? '' : item.id;
+  $('more').classList.toggle('chosen', !direct);
+}
+for (const b of buttons) b.addEventListener('click', () => choose(b.dataset.id));
+$('more').addEventListener('change', e => choose(e.target.value));
+choose(location.hash.slice(1));
+</script>
+</body>
+</html>

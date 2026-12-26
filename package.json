@@ -1,0 +1,25 @@
+{
+  "name": "the-absent-sku",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline catalog reconciliation with a small Knolo receipt demo",
+  "scripts": {
+    "test": "node --test tests/review.test.mjs",
+    "demo": "node demo.mjs",
+    "verify": "node verify.mjs",
+    "live": "node live.mjs"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/exchange": "0.1.1",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}

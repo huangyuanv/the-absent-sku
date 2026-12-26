@@ -1,0 +1,139 @@
+[
+  {
+    "id": "full",
+    "title": "Complete snapshot",
+    "set": {}
+  },
+  {
+    "id": "patch",
+    "title": "Incremental feed",
+    "set": {
+      "mode": "delta"
+    }
+  },
+  {
+    "id": "removed",
+    "title": "Explicit removal",
+    "set": {
+      "mode": "delta",
+      "tombstones": [
+        { "sku": "007", "batch": "catalog-42" }
+      ]
+    }
+  },
+  {
+    "id": "channel",
+    "title": "Another channel",
+    "set": {
+      "scope": {
+        "store": "river",
+        "channel": "market",
+        "selection": "all"
+      }
+    }
+  },
+  {
+    "id": "filtered",
+    "title": "Filtered view",
+    "set": {
+      "scope": {
+        "store": "river",
+        "channel": "web",
+        "selection": "ribbon"
+      }
+    }
+  },
+  {
+    "id": "older",
+    "title": "Older capture",
+    "set": {
+      "asOf": "2026-10-05T09:00:00Z"
+    }
+  },
+  {
+    "id": "gap",
+    "title": "Skipped revision",
+    "set": {
+      "mode": "delta",
+      "revision": 43
+    }
+  },
+  {
+    "id": "unfinished",
+    "title": "Unfinished export",
+    "set": {
+      "complete": false
+    }
+  },
+  {
+    "id": "repeat",
+    "title": "Page one twice",
+    "set": {
+      "pages": [
+        { "page": 1, "batch": "catalog-42", "start": 0, "count": 2 },
+        { "page": 1, "batch": "catalog-42", "start": 2, "count": 2 }
+      ]
+    }
+  },
+  {
+    "id": "mixed",
+    "title": "Mixed batches",
+    "set": {
+      "pages": [
+        { "page": 1, "batch": "catalog-42", "start": 0, "count": 2 },
+        { "page": 2, "batch": "catalog-41", "start": 2, "count": 2 }
+      ]
+    }
+  },
+  {
+    "id": "overlap",
+    "title": "Overlapping pages",
+    "set": {
+      "pages": [
+        { "page": 1, "batch": "catalog-42", "start": 0, "count": 2 },
+        { "page": 2, "batch": "catalog-42", "start": 1, "count": 2 }
+      ]
+    }
+  },
+  {
+    "id": "truncated",
+    "title": "Missing last page",
+    "set": {
+      "pageCount": 3,
+      "rows": 6
+    }
+  },
+  {
+    "id": "stale-note",
+    "title": "Stale marker",
+    "set": {
+      "mode": "delta",
+      "tombstones": [
+        { "sku": "007", "batch": "catalog-41" }
+      ]
+    }
+  },
+  {
+    "id": "clash",
+    "title": "Contradictory row",
+    "set": {
+      "mode": "delta",
+      "tombstones": [
+        { "sku": "7", "batch": "catalog-42" }
+      ]
+    }
+  },
+  {
+    "id": "swapped",
+    "title": "Wrong file pin",
+    "set": {
+      "sha256": "e3f5e6e3c8b64e5ce1daf59139cf8ccbbe5cf77858250502c485c1be38ec9c49"
+    }
+  },
+  {
+    "id": "sibling",
+    "title": "Control SKU 7",
+    "set": {},
+    "target": "7"
+  }
+]

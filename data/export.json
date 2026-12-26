@@ -1,0 +1,36 @@
+{
+  "target": "007",
+  "prior": {
+    "id": "catalog-41",
+    "revision": 41,
+    "asOf": "2026-10-06T09:00:00Z",
+    "scope": {
+      "store": "river",
+      "channel": "web",
+      "selection": "all"
+    },
+    "rows": 4,
+    "sha256": "e3f5e6e3c8b64e5ce1daf59139cf8ccbbe5cf77858250502c485c1be38ec9c49"
+  },
+  "incoming": {
+    "id": "catalog-42",
+    "base": "catalog-41",
+    "revision": 42,
+    "asOf": "2026-10-07T09:00:00Z",
+    "scope": {
+      "store": "river",
+      "channel": "web",
+      "selection": "all"
+    },
+    "mode": "snapshot",
+    "complete": true,
+    "rows": 4,
+    "pageCount": 2,
+    "pages": [
+      { "page": 1, "batch": "catalog-42", "start": 0, "count": 2 },
+      { "page": 2, "batch": "catalog-42", "start": 2, "count": 2 }
+    ],
+    "tombstones": [],
+    "sha256": "bdf3dd0eae5fe6d8586544e87b444d9e405b74fffd730714a6aea1aae88aa629"
+  }
+}

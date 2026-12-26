@@ -1,0 +1,211 @@
+[
+  {
+    "id": "full",
+    "target": "007",
+    "action": "REVIEW_ABSENCE",
+    "rule": "snapshot",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages",
+      "conflict",
+      "snapshot"
+    ],
+    "receipt": "qr_414222e463ed44ad83a1827c"
+  },
+  {
+    "id": "patch",
+    "target": "007",
+    "action": "CARRY_FORWARD",
+    "rule": "delta",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages",
+      "conflict",
+      "delta"
+    ],
+    "receipt": "qr_0d3be9942c274db3920b6ea6"
+  },
+  {
+    "id": "removed",
+    "target": "007",
+    "action": "REVIEW_MARKER",
+    "rule": "explicit",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages",
+      "conflict",
+      "explicit"
+    ],
+    "receipt": "qr_1f4d1241e2474adc8884348f"
+  },
+  {
+    "id": "channel",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "scope",
+    "trace": [
+      "binding",
+      "scope"
+    ],
+    "receipt": "qr_6a6d7a70183549d79c3b0bf7"
+  },
+  {
+    "id": "filtered",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "scope",
+    "trace": [
+      "binding",
+      "scope"
+    ],
+    "receipt": "qr_6a6d7a70183549d79c3b0bf7"
+  },
+  {
+    "id": "older",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "time",
+    "trace": [
+      "binding",
+      "scope",
+      "time"
+    ],
+    "receipt": "qr_49edc35ab20c4333871992f5"
+  },
+  {
+    "id": "gap",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "time",
+    "trace": [
+      "binding",
+      "scope",
+      "time"
+    ],
+    "receipt": "qr_49edc35ab20c4333871992f5"
+  },
+  {
+    "id": "unfinished",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "pages",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages"
+    ],
+    "receipt": "qr_ffe18b86f40843ce8954a3de"
+  },
+  {
+    "id": "repeat",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "pages",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages"
+    ],
+    "receipt": "qr_ffe18b86f40843ce8954a3de"
+  },
+  {
+    "id": "mixed",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "pages",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages"
+    ],
+    "receipt": "qr_ffe18b86f40843ce8954a3de"
+  },
+  {
+    "id": "overlap",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "pages",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages"
+    ],
+    "receipt": "qr_ffe18b86f40843ce8954a3de"
+  },
+  {
+    "id": "truncated",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "pages",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages"
+    ],
+    "receipt": "qr_ffe18b86f40843ce8954a3de"
+  },
+  {
+    "id": "stale-note",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "conflict",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages",
+      "conflict"
+    ],
+    "receipt": "qr_7e40b687285447b8b19fc2b9"
+  },
+  {
+    "id": "clash",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "conflict",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages",
+      "conflict"
+    ],
+    "receipt": "qr_7e40b687285447b8b19fc2b9"
+  },
+  {
+    "id": "swapped",
+    "target": "007",
+    "action": "HOLD",
+    "rule": "binding",
+    "trace": [
+      "binding"
+    ],
+    "receipt": "qr_4a7ece90f65346c5a83300bc"
+  },
+  {
+    "id": "sibling",
+    "target": "7",
+    "action": "PRESENT",
+    "rule": "retained",
+    "trace": [
+      "binding",
+      "scope",
+      "time",
+      "pages",
+      "conflict",
+      "retained"
+    ],
+    "receipt": "qr_ba22ed422ea04aa1b4e595d9"
+  }
+]
